@@ -98,6 +98,11 @@ if(WIN32)
     target_include_directories(throne-m1 PRIVATE resources/windows)
     target_sources(throne-m1 PRIVATE resources/windows/app.rc)
     set_target_properties(throne-m1 PROPERTIES WIN32_EXECUTABLE TRUE)
+    # app.rc already embeds our manifest; prevent the linker from generating a
+    # second default one (which would cause CVT1100 duplicate-resource errors).
+    if(MSVC)
+        target_link_options(throne-m1 PRIVATE /MANIFEST:NO)
+    endif()
     target_link_libraries(throne-m1 PRIVATE dwmapi)
     # A GUI-subsystem executable needs the Qt entry point (WinMain -> main).
     # The target name differs between Qt versions.
