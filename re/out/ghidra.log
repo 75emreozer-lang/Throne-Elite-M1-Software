@@ -1,0 +1,250 @@
+openjdk version "27.0.1.1" 2026-11-17
+OpenJDK Runtime Environment (build 27.0.1.1)
+OpenJDK 64-Bit Server VM (build 27.0.1.1, mixed mode)
+INFO  Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/emre/.config/ghidra/ghidra_12.2_DEV/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/emre/.config/ghidra/ghidra_12.2_DEV/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (686 ms) (ClassSearcher)  
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @56cdfb3b (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 113 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: /var/tmp/emre-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (1262 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/emre/Projeler/Antigravity/throne-m1/re/scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /home/emre/Projeler/Antigravity/throne-m1/re/ghidra/throne (HeadlessAnalyzer)  
+INFO  Creating project: /home/emre/Projeler/Antigravity/throne-m1/re/ghidra/throne (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /home/emre/Projeler/Antigravity/throne-m1/re/ghidra/throne (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/emre/Projeler/Antigravity/throne-m1/extracted/app/GamingMS.exe (HeadlessAnalyzer)  
+INFO  Using Loader: Portable Executable (PE) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:windows (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64] (ProgramLoader)  
+INFO  TLS callbacks at 5f0dbc (TLSDirectory)  
+INFO  Additional info:
+Loading file:///home/emre/Projeler/Antigravity/throne-m1/extracted/app/GamingMS.exe?MD5=ffce497be6226071de5eb26165c23098...
+------------------------------------------------
+
+Searching 7 paths for library ADVAPI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library COMCTL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library GDI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library GDIPLUS.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library HID.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library IMM32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library KERNEL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library KEYBOARDHOOK.DLL...
+Loading file:///home/emre/Projeler/Antigravity/throne-m1/extracted/app/KeyboardHook.dll?MD5=1eeb3082fc73e14e2f6cbf34a9bf15d0...
+Created exports file: /home/emre/.config/ghidra/ghidra_12.2_DEV/symbols/win32/keyboardhook.exports
+Library not saved to project.
+------------------------------------------------
+
+Searching 7 paths for library MSIMG32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library OLE32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library OLEACC.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library OLEAUT32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library OLEDLG.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library SETUPAPI.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library SHELL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library SHLWAPI.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library USER32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library UXTHEME.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library WININET.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library WINMM.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library WINSPOOL.DRV...
+Library not found.
+------------------------------------------------
+
+Applying cached symbols from KEYBOARDHOOK.DLL
+Linking the External Programs of 'GamingMS.exe' to imported libraries...
+  [KERNEL32.DLL] -> not found in project
+  [USER32.DLL] -> not found in project
+  [GDI32.DLL] -> not found in project
+  [MSIMG32.DLL] -> not found in project
+  [WINSPOOL.DRV] -> not found in project
+  [ADVAPI32.DLL] -> not found in project
+  [SHELL32.DLL] -> not found in project
+  [COMCTL32.DLL] -> not found in project
+  [SHLWAPI.DLL] -> not found in project
+  [UXTHEME.DLL] -> not found in project
+  [OLE32.DLL] -> not found in project
+  [OLEAUT32.DLL] -> not found in project
+  [OLEDLG.DLL] -> not found in project
+  [GDIPLUS.DLL] -> not found in project
+  [WINMM.DLL] -> not found in project
+  [KEYBOARDHOOK.DLL] -> not found in project
+  [HID.DLL] -> not found in project
+  [SETUPAPI.DLL] -> not found in project
+  [OLEACC.DLL] -> not found in project
+  [WININET.DLL] -> not found in project
+  [IMM32.DLL] -> not found in project
+------------------------------------------------
+
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/emre/Projeler/Antigravity/throne-m1/extracted/app/GamingMS.exe (HeadlessAnalyzer)  
+WARN  Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn (NoReturnFunctionAnalyzer)  
+WARN  Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn (NoReturnFunctionAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Skipping PDB processing: failed to locate PDB file in configured locations (PdbUniversalAnalyzer)  
+INFO  Use a script to set the PDB file location. I.e.,
+    PdbAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb")); or
+    PdbUniversalAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb"));
+Or set the symbol server search configuration using:    PdbPlugin.saveSymbolServerServiceConfig(...);
+ This must be done using a pre-script (prior to analysis). (PdbUniversalAnalyzer)  
+INFO  Packed database cache: /var/tmp/emre-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Unprocessed TypeDescriptor: void * (TypeDescriptorModel)  
+INFO  Unprocessed TypeDescriptor: void * (TypeDescriptorModel)  
+INFO  Unprocessed TypeDescriptor: void * (TypeDescriptorModel)  
+INFO  Unprocessed TypeDescriptor: void * (TypeDescriptorModel)  
+ERROR Failed to disassemble at 004c004f (EHDataTypeUtilities)  
+ERROR Failed to disassemble at 00410042 (EHDataTypeUtilities)  
+ERROR Failed to disassemble at 00460041 (EHDataTypeUtilities)  
+ERROR Failed to disassemble at 00460041 (EHDataTypeUtilities)  
+ERROR Failed to disassemble at 00460041 (EHDataTypeUtilities)  
+ERROR Failed to disassemble at 00460041 (EHDataTypeUtilities)  
+ERROR Failed to disassemble at 004c004f (EHDataTypeUtilities)  
+ERROR Failed to disassemble at 00410042 (EHDataTypeUtilities)  
+ERROR Failed to disassemble at 00460041 (EHDataTypeUtilities)  
+INFO  Applied data type archive: windows_vs12_32 (ApplyDataArchiveAnalyzer)  
+INFO  Applied data type archive: windows_vs12_32 (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.601 secs
+    Apply Data Archives                        0.252 secs
+    Call Convention ID                         0.075 secs
+    Call-Fixup Installer                       0.219 secs
+    Create Address Tables                      0.344 secs
+    Create Address Tables - One Time           0.396 secs
+    Create Function                            0.932 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.552 secs
+    Decompiler Switch Analysis                17.500 secs
+    Demangler Microsoft                        0.821 secs
+    Disassemble                                3.155 secs
+    Disassemble Entry Points                   0.050 secs
+    Embedded Media                             0.099 secs
+    External Entry References                  0.000 secs
+    Function ID                                2.475 secs
+    Function Start Pre Search                  0.020 secs
+    Function Start Search                      0.400 secs
+    Function Start Search After Code           0.081 secs
+    Function Start Search After Data           0.136 secs
+    Non-Returning Functions - Discovered       1.152 secs
+    Non-Returning Functions - Known            0.004 secs
+    PDB Universal                              0.005 secs
+    Reference                                  0.540 secs
+    Scalar Operand References                  1.927 secs
+    Shared Return Calls                        1.329 secs
+    Source Language Support                    0.007 secs
+    Stack                                      5.527 secs
+    Subroutine References                      0.409 secs
+    Subroutine References - One Time           0.056 secs
+    Variadic Function Signature Override       4.067 secs
+    Windows x86 PE Exception Handling          3.326 secs
+    Windows x86 PE RTTI Analyzer               3.095 secs
+    Windows x86 Thread Environment Block (TEB) Analyzer     0.006 secs
+    WindowsResourceReference                  19.434 secs
+    X86 Function Callee Purge                  0.272 secs
+    x86 Constant Reference Analyzer            4.636 secs
+-----------------------------------------------------
+     Total Time   73 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/emre/Projeler/Antigravity/throne-m1/extracted/app/GamingMS.exe (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DumpStrings.java '/home/emre/Projeler/Antigravity/throne-m1/re/out/strings.txt'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/emre/Projeler/Antigravity/throne-m1/re/scripts/DumpStrings.java (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DumpHid.java '/home/emre/Projeler/Antigravity/throne-m1/re/out' '4'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/emre/Projeler/Antigravity/throne-m1/re/scripts/DumpHid.java (HeadlessAnalyzer)  
+INFO  ANALYZING changes made by post scripts: file:///home/emre/Projeler/Antigravity/throne-m1/extracted/app/GamingMS.exe (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/emre/Projeler/Antigravity/throne-m1/extracted/app/GamingMS.exe (HeadlessAnalyzer)  
+INFO  /GamingMS.exe: file created (emre) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /GamingMS.exe (throne:/GamingMS.exe) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

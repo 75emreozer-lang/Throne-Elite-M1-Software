@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Throne Elite M1
+GenericName=Gaming Mouse Configuration
+Comment=Configure Throne Elite M1 mouse DPI, buttons, lighting, polling rate, and macros
+Exec=throne-m1
+Icon=throne-m1
+Terminal=false
+Categories=Settings;HardwareSettings;Utility;
+Keywords=mouse;throne;dpi;macro;rgb;

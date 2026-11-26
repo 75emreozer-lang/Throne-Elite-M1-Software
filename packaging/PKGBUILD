@@ -1,0 +1,23 @@
+pkgname=throne-m1
+pkgver=1.0.0
+pkgrel=17
+pkgdesc="Native Linux GUI control center for Throne Elite M1 Mouse (04f3:026d/026e/026f)"
+arch=('x86_64')
+license=('MIT')
+depends=('qt6-base' 'hidapi')
+makedepends=('cmake' 'pkgconf')
+
+build() {
+    cmake -B "$srcdir/build" -S "$startdir/.." \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "$srcdir/build" -j"$(nproc)"
+}
+
+check() {
+    ctest --test-dir "$srcdir/build" --output-on-failure
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

@@ -1,0 +1,8 @@
+build/
+build-*/
+dist/
+CMakeCache.txt
+CMakeFiles/
+*.user
+*.zip
+*.pkg.tar.zst

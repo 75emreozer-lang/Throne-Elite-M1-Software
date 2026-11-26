@@ -1,0 +1,2 @@
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="04f3", ATTRS{idProduct}=="026d|026e|026f", TAG+="uaccess"
+SUBSYSTEM=="hidraw", KERNELS=="0005:04[Ff]3:026[Dd].*", TAG+="uaccess"
