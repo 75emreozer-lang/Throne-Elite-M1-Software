@@ -89,7 +89,9 @@ ThemeColors makeThroneDarkColors() {
 
 } // namespace
 
-ThemeColors resolveThemeColors(const QString& themeMode, const QPalette& pal) {
+ThemeColors resolveThemeColors(const QString& themeMode,
+                               const QPalette& pal,
+                               Qt::ColorScheme schemeOverride) {
     if (themeMode == "throne-dark") {
         return makeThroneDarkColors();
     }
@@ -104,31 +106,44 @@ ThemeColors resolveThemeColors(const QString& themeMode, const QPalette& pal) {
     QColor hiCol   = pal.color(QPalette::Active, QPalette::Highlight);
     QColor accCol  = pal.color(QPalette::Active, QPalette::Accent);
 
-    if (!winBg.isValid()) winBg = QColor("#16181D");
-    if (!baseBg.isValid()) baseBg = winBg;
-    if (!winText.isValid()) winText = pickOnColor(winBg);
-
-    // "system" mode must actually follow the OS theme. Qt's palette alone is
-    // unreliable on Windows, so consult QStyleHints::colorScheme() first.
+    // "system" mode follows the OS color scheme when Qt reports it, because
+    // Windows Qt palettes frequently contain stale light roles in dark mode.
     const bool systemMode = (themeMode == "system");
-    bool systemDark = false;
-    if (systemMode) {
-        Qt::ColorScheme cs = QGuiApplication::styleHints()->colorScheme();
-        if (cs == Qt::ColorScheme::Dark) systemDark = true;
-        else if (cs == Qt::ColorScheme::Light) systemDark = false;
-        else systemDark = relLuminance(winBg) < 0.25;
-        // Force a sane background so light mode is actually white and dark
-        // mode is actually dark, regardless of what the palette reports.
-        if (systemDark && relLuminance(winBg) >= 0.25) winBg = QColor("#202020");
-        if (!systemDark && relLuminance(winBg) < 0.25) winBg = QColor("#FFFFFF");
-        if (systemDark && relLuminance(winText) < 0.5) winText = QColor("#EAECEF");
-        if (!systemDark && relLuminance(winText) >= 0.5) winText = QColor("#111317");
-        // Keep derived surfaces consistent with the chosen background.
-        baseBg = winBg;
-        if (!altBg.isValid() || (systemDark && relLuminance(altBg) < 0.25) || (!systemDark && relLuminance(altBg) >= 0.25)) altBg = winBg;
-        if (!btnBg.isValid() || (systemDark && relLuminance(btnBg) < 0.25) || (!systemDark && relLuminance(btnBg) >= 0.25)) btnBg = winBg;
+    Qt::ColorScheme cs = schemeOverride;
+    if (cs == Qt::ColorScheme::Unknown && QGuiApplication::instance()) {
+        if (auto* hints = QGuiApplication::styleHints()) {
+            cs = hints->colorScheme();
+        }
     }
-    c.isDark = systemMode ? systemDark : (relLuminance(winBg) < 0.25);
+
+    bool isDark = winBg.isValid() ? (relLuminance(winBg) < 0.25) : true;
+    if (systemMode) {
+        if (cs == Qt::ColorScheme::Dark) isDark = true;
+        else if (cs == Qt::ColorScheme::Light) isDark = false;
+    }
+
+    auto matchesPolarity = [isDark](const QColor& col) {
+        return col.isValid() && (isDark ? relLuminance(col) < 0.25 : relLuminance(col) >= 0.45);
+    };
+
+    if (!matchesPolarity(winBg)) {
+        winBg = isDark ? QColor("#202020") : QColor("#F3F3F3");
+    } else if (!isDark && relLuminance(winBg) > 0.96) {
+        // Soften pure-white Window backgrounds so white cards retain crisp elevation.
+        winBg = QColor("#F3F3F3");
+    }
+
+    if (!winText.isValid() || (isDark && relLuminance(winText) < 0.50) || (!isDark && relLuminance(winText) >= 0.35)) {
+        winText = isDark ? QColor("#EAECEF") : QColor("#1A1D23");
+    }
+
+    // Discard secondary palette roles whose polarity disagrees with the active scheme
+    // rather than clamping them to winBg (which would break downstream contrast checks).
+    if (!matchesPolarity(baseBg)) baseBg = QColor();
+    if (!matchesPolarity(altBg))  altBg  = QColor();
+    if (!matchesPolarity(btnBg))  btnBg  = QColor();
+
+    c.isDark = isDark;
     c.text = winText;
     c.muted = blendColors(winText, winBg, 0.42);
     c.textSecondary = blendColors(winText, winBg, 0.22);
@@ -150,29 +165,63 @@ ThemeColors resolveThemeColors(const QString& themeMode, const QPalette& pal) {
     c.accentPressed = blendColors(c.accent, c.isDark ? QColor("#000000") : QColor("#111111"), 0.22);
 
     // Layered neutral surfaces derived cleanly from desktop Window/Base/AlternateBase/Button
-    c.bg = blendColors(winBg, baseBg, c.isDark ? 0.25 : 0.0);
-    c.topBar = blendColors(c.bg, altBg.isValid() ? altBg : btnBg, c.isDark ? 0.60 : 0.35);
+    c.bg = (c.isDark && baseBg.isValid() && relLuminance(baseBg) <= relLuminance(winBg))
+        ? blendColors(winBg, baseBg, 0.25)
+        : winBg;
+
+    QColor topCand;
+    if (altBg.isValid() && (!c.isDark || relLuminance(altBg) < 0.16)) {
+        topCand = altBg;
+    } else if (btnBg.isValid() && (!c.isDark || relLuminance(btnBg) < 0.16)) {
+        topCand = btnBg;
+    }
+    c.topBar = topCand.isValid()
+        ? blendColors(c.bg, topCand, c.isDark ? 0.60 : 0.35)
+        : blendColors(c.bg, c.text, c.isDark ? 0.04 : 0.035);
     if (contrastRatio(c.topBar, c.bg) < 1.04) {
-        c.topBar = blendColors(c.bg, c.text, c.isDark ? 0.035 : 0.035);
+        c.topBar = blendColors(c.bg, c.text, c.isDark ? 0.04 : 0.035);
     }
     c.sidebar = blendColors(c.bg, c.topBar, 0.65);
 
-    QColor cardCand = altBg.isValid() ? altBg : btnBg;
-    if (!cardCand.isValid() || contrastRatio(cardCand, c.bg) < 1.12) {
-        cardCand = c.isDark ? blendColors(c.bg, c.text, 0.055) : QColor("#FFFFFF");
+    auto isValidCardCandidate = [&](const QColor& cand) {
+        if (!cand.isValid() || contrastRatio(cand, c.bg) < 1.10) return false;
+        if (c.isDark) {
+            return relLuminance(cand) > relLuminance(c.bg) && relLuminance(cand) < 0.22;
+        }
+        return relLuminance(cand) > relLuminance(c.bg);
+    };
+    QColor cardCand;
+    if (isValidCardCandidate(altBg)) cardCand = altBg;
+    else if (isValidCardCandidate(btnBg)) cardCand = btnBg;
+
+    if (cardCand.isValid()) {
+        c.card = c.isDark ? blendColors(cardCand, c.text, 0.02)
+                          : blendColors(cardCand, QColor("#FFFFFF"), 0.70);
+    } else {
+        c.card = c.isDark ? blendColors(c.bg, c.text, 0.06) : QColor("#FFFFFF");
     }
-    c.card = c.isDark ? blendColors(cardCand, c.text, 0.03) : blendColors(cardCand, QColor("#FFFFFF"), 0.70);
 
-    c.inputBg = (contrastRatio(baseBg, c.card) >= 1.08)
+    const bool baseGoodForInput = baseBg.isValid()
+        && contrastRatio(baseBg, c.card) >= 1.08
+        && (c.isDark ? relLuminance(baseBg) < relLuminance(c.card)
+                     : relLuminance(baseBg) >= relLuminance(c.card));
+    c.inputBg = baseGoodForInput
         ? baseBg
-        : blendColors(c.bg, c.isDark ? QColor("#000000") : QColor("#FFFFFF"), c.isDark ? 0.28 : 0.85);
+        : (c.isDark ? blendColors(c.bg, QColor("#000000"), 0.22) : QColor("#FFFFFF"));
 
-    QColor baseBtn = btnBg.isValid() ? btnBg : c.card;
-    c.buttonBg = (contrastRatio(baseBtn, c.card) >= 1.08)
-        ? baseBtn
-        : blendColors(c.card, c.text, c.isDark ? 0.07 : 0.05);
+    const bool btnGoodForCard = btnBg.isValid()
+        && btnBg != winBg
+        && contrastRatio(btnBg, c.card) >= 1.08
+        && (c.isDark
+            ? (relLuminance(btnBg) > relLuminance(c.card) && relLuminance(btnBg) < 0.28)
+            : (relLuminance(btnBg) < relLuminance(c.card) && relLuminance(btnBg) >= 0.70));
+    c.buttonBg = btnGoodForCard
+        ? btnBg
+        : blendColors(c.card, c.text, c.isDark ? 0.065 : 0.045);
     c.hoverBg   = blendColors(c.buttonBg, c.text, 0.10);
-    c.pressedBg = blendColors(c.buttonBg, c.bg, 0.28);
+    c.pressedBg = c.isDark
+        ? blendColors(c.buttonBg, c.bg, 0.28)
+        : blendColors(c.buttonBg, c.text, 0.14);
 
     c.disabledBg = blendColors(c.bg, c.card, 0.5);
     c.disabledFg = blendColors(c.text, c.bg, 0.62);

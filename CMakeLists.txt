@@ -126,3 +126,12 @@ add_executable(test_protocol tests/test_protocol.cpp)
 target_link_libraries(test_protocol PRIVATE throne_core Qt6::Test)
 target_compile_definitions(test_protocol PRIVATE THRONE_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
 add_test(NAME ProtocolAndConfigTests COMMAND test_protocol)
+
+add_executable(test_theme
+    tests/test_theme.cpp
+    src/gui/Theme.cpp
+    src/gui/Theme.h
+)
+target_include_directories(test_theme PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(test_theme PRIVATE Qt6::Gui Qt6::Test)
+add_test(NAME ThemeResolutionTests COMMAND test_theme)

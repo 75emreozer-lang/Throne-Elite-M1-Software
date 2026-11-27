@@ -5,6 +5,7 @@
 #include <QPalette>
 #include <QPixmap>
 #include <QString>
+#include <Qt>
 
 namespace throne {
 
@@ -41,7 +42,9 @@ struct ThemeColors {
     QColor offlineBorder;
 };
 
-ThemeColors resolveThemeColors(const QString& themeMode, const QPalette& sysPal);
+ThemeColors resolveThemeColors(const QString& themeMode,
+                               const QPalette& sysPal,
+                               Qt::ColorScheme schemeOverride = Qt::ColorScheme::Unknown);
 QString buildStyleSheet(const ThemeColors& c, bool useSystemFont);
 
 QPixmap tintPixmap(const QPixmap& src, const QColor& color);

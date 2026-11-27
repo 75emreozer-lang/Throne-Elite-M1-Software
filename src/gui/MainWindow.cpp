@@ -142,8 +142,12 @@ void MainWindow::setupUi() {
     setCentralWidget(centralFrame_);
 
     auto* mainLay = new QVBoxLayout(centralFrame_);
-    mainLay->setContentsMargins(1, 1, 1, 1);
+    const int initMargin = customFrame_ ? 1 : 0;
+    mainLay->setContentsMargins(initMargin, initMargin, initMargin, initMargin);
     mainLay->setSpacing(0);
+    if (!customFrame_) {
+        centralFrame_->setProperty("maximized", true);
+    }
 
     // CSD Header Bar
     topBar_ = new QFrame(centralFrame_);
@@ -629,9 +633,10 @@ void MainWindow::updateWindowStateIcons() {
             : trText(tr_, "Ekranı Kapla", "Maximize"));
     }
     if (centralFrame_ && centralFrame_->layout()) {
-        int m = maxed ? 0 : 1;
+        const bool borderless = maxed || !customFrame_;
+        const int m = borderless ? 0 : 1;
         centralFrame_->layout()->setContentsMargins(m, m, m, m);
-        centralFrame_->setProperty("maximized", maxed);
+        centralFrame_->setProperty("maximized", borderless);
         centralFrame_->style()->unpolish(centralFrame_);
         centralFrame_->style()->polish(centralFrame_);
     }
@@ -976,6 +981,16 @@ void MainWindow::applyTheme() {
         const BOOL dark = currentTheme_.isDark ? TRUE : FALSE;
         DwmSetWindowAttribute(hwnd, 20, &dark, sizeof(dark)); // Win10 20H1+/Win11
         DwmSetWindowAttribute(hwnd, 19, &dark, sizeof(dark)); // Win10 1809/1909
+
+        auto toColorRef = [](const QColor& col) -> COLORREF {
+            return static_cast<COLORREF>(col.red())
+                 | (static_cast<COLORREF>(col.green()) << 8)
+                 | (static_cast<COLORREF>(col.blue()) << 16);
+        };
+        const COLORREF captionCol = toColorRef(currentTheme_.topBar);
+        const COLORREF textCol = toColorRef(currentTheme_.text);
+        DwmSetWindowAttribute(hwnd, 35, &captionCol, sizeof(captionCol)); // Win11 DWMWA_CAPTION_COLOR
+        DwmSetWindowAttribute(hwnd, 36, &textCol, sizeof(textCol));       // Win11 DWMWA_TEXT_COLOR
     }
 #endif
 
