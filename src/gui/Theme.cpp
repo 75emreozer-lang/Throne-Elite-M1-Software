@@ -1,7 +1,9 @@
 #include "Theme.h"
 
+#include <QGuiApplication>
 #include <QPainter>
 #include <QPen>
+#include <QStyleHints>
 #include <algorithm>
 #include <cmath>
 
@@ -106,7 +108,27 @@ ThemeColors resolveThemeColors(const QString& themeMode, const QPalette& pal) {
     if (!baseBg.isValid()) baseBg = winBg;
     if (!winText.isValid()) winText = pickOnColor(winBg);
 
-    c.isDark = relLuminance(winBg) < 0.25;
+    // "system" mode must actually follow the OS theme. Qt's palette alone is
+    // unreliable on Windows, so consult QStyleHints::colorScheme() first.
+    const bool systemMode = (themeMode == "system");
+    bool systemDark = false;
+    if (systemMode) {
+        Qt::ColorScheme cs = QGuiApplication::styleHints()->colorScheme();
+        if (cs == Qt::ColorScheme::Dark) systemDark = true;
+        else if (cs == Qt::ColorScheme::Light) systemDark = false;
+        else systemDark = relLuminance(winBg) < 0.25;
+        // Force a sane background so light mode is actually white and dark
+        // mode is actually dark, regardless of what the palette reports.
+        if (systemDark && relLuminance(winBg) >= 0.25) winBg = QColor("#202020");
+        if (!systemDark && relLuminance(winBg) < 0.25) winBg = QColor("#FFFFFF");
+        if (systemDark && relLuminance(winText) < 0.5) winText = QColor("#EAECEF");
+        if (!systemDark && relLuminance(winText) >= 0.5) winText = QColor("#111317");
+        // Keep derived surfaces consistent with the chosen background.
+        baseBg = winBg;
+        if (!altBg.isValid() || (systemDark && relLuminance(altBg) < 0.25) || (!systemDark && relLuminance(altBg) >= 0.25)) altBg = winBg;
+        if (!btnBg.isValid() || (systemDark && relLuminance(btnBg) < 0.25) || (!systemDark && relLuminance(btnBg) >= 0.25)) btnBg = winBg;
+    }
+    c.isDark = systemMode ? systemDark : (relLuminance(winBg) < 0.25);
     c.text = winText;
     c.muted = blendColors(winText, winBg, 0.42);
     c.textSecondary = blendColors(winText, winBg, 0.22);
